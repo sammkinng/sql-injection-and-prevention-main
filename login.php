@@ -1,23 +1,22 @@
 <?php
 
-//Get Heroku ClearDB connection information
-$cleardb_url      = parse_url(getenv("CLEARDB_DATABASE_URL"));
-$cleardb_server   = $cleardb_url["host"];
-$cleardb_username = $cleardb_url["user"];
-$cleardb_password = $cleardb_url["pass"];
-$cleardb_db       = substr($cleardb_url["path"],1);
+// Database connection details
+$server   = "localhost";       
+$username = "root";           
+$password = "Strong@1234";               
+$database = "mydatabase";      
 
-$active_group = 'default';
-$query_builder = TRUE;
+// Connect to MySQL database
+$conn = new mysqli($server, $username, $password, $database);
 
-// Connect to DB
-$conn = mysqli_connect($cleardb_server, $cleardb_username, $cleardb_password, $cleardb_db);
 
 $uname = $_GET['uname'];
 $pass = $_GET['pass'];
 if ($conn->connect_error) {
 	die("Connection failed: " . $conn->connect_error);
 }
+
+// echo 'connect succes';
 
 $sql = "SELECT * FROM login_details WHERE username = '$uname' AND password = '$pass'";
 $result = mysqli_query($conn, $sql);
