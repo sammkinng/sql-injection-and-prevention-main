@@ -1,32 +1,23 @@
 <?php
+require 'connect.php';
 
-// Database connection details
-$server   = "localhost";       
-$username = "root";           
-$password = "Strong@1234";               
-$database = "mydatabase";      
+function login($uname, $pass) {
+    $conn = connect();  // ✅ get the connection
 
-// Connect to MySQL database
-$conn = new mysqli($server, $username, $password, $database);
+    $sql = "SELECT * FROM login_details WHERE username = '$uname' AND password = '$pass'";
+    $result = mysqli_query($conn, $sql);
 
+    if (!$result) {
+        echo "<pre>Query Error: " . mysqli_error($conn) . "</pre>";
+        return false;
+    }
 
-$uname = $_GET['uname'];
-$pass = $_GET['pass'];
-if ($conn->connect_error) {
-	die("Connection failed: " . $conn->connect_error);
+    $check = mysqli_fetch_array($result);
+
+    if (isset($check)) {
+        return true;
+    } else {
+        return false;
+    }
 }
-
-// echo 'connect succes';
-
-$sql = "SELECT * FROM login_details WHERE username = '$uname' AND password = '$pass'";
-$result = mysqli_query($conn, $sql);
-$check = mysqli_fetch_array($result);
-
-if(isset($check)){
-	echo '<h1>Connection is successful</h1>';
-}
-else {
-	echo '<h1>Connection failed.</h1><p>Wrong user credentials</p>';
-}
-
 ?>
