@@ -117,7 +117,9 @@ if ($httpCode >= 400 || isset($decoded_result['error'])) {
 					<li class="nav-item active">
 						<a class="nav-link" href="safe_login.php">Middleware</a>
 					</li>
-
+                    <li class="nav-item">
+						<a class="nav-link" href="ml.php">ML model</a>
+					</li>
 				</ul>
 			</div>
 		</nav>

